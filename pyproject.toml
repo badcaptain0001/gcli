@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "git-workflow-automator"
+version = "0.1.0"
+description = "Git Workflow Automator CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Rishabh"}]
+dependencies = []
+
+[project.scripts]
+gwa = "gwa:main"
