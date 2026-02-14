@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.gwa_pr_body.md
+.DS_Store
+.venv/
+build/
+dist/
+*.egg-info/

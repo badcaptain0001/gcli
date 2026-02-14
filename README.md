@@ -13,20 +13,57 @@ Teams lose time on repetitive git operations: naming branches, writing consisten
 - `gwa doctor` - detect risky repository states and suggest/perform safe fixes
 
 ## Requirements
-- Python 3.11+
+- Python 3.9+
 - Git
 - Optional: GitHub CLI + Copilot extension for AI suggestions
 
-## Quick start
+## Install
+### Option 1: pipx (recommended)
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/rishabh/gcli.git
 cd gcli
-python3 ./gwa.py --help
+pipx install .
 ```
 
-Optional shell alias:
+### Option 2: pip
 ```bash
-alias gwa='python3 /absolute/path/to/gcli/gwa.py'
+git clone https://github.com/rishabh/gcli.git
+cd gcli
+python3 -m pip install --user .
+```
+If `gwa` is not found after install, add this to your shell profile:
+```bash
+export PATH="$(python3 -m site --user-base)/bin:$PATH"
+```
+
+### Option 3: editable dev install
+```bash
+git clone https://github.com/rishabh/gcli.git
+cd gcli
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip setuptools wheel
+python -m pip install -e .
+```
+
+### Option 4: Homebrew (after release)
+1. Create a git tag/release (for example `v0.1.0`).
+2. Download release tarball and compute SHA:
+```bash
+./scripts/print_sha256.sh gcli-0.1.0.tar.gz
+```
+3. Replace `sha256` in `Formula/gwa.rb`.
+4. Publish formula in a Homebrew tap repo and install:
+```bash
+brew tap rishabh/tap https://github.com/rishabh/homebrew-tap
+brew install gwa
+```
+
+### Option 5: PyPI (after publish)
+```bash
+pipx install git-workflow-automator
+# or
+python3 -m pip install git-workflow-automator
 ```
 
 ## Usage
@@ -111,3 +148,4 @@ If Copilot CLI is unavailable, GWA falls back to deterministic local heuristics.
 ## Notes
 - For official PR creation, ensure `gh auth login` is complete and repo has remote origin.
 - `gwa pr` writes draft markdown to `.gwa_pr_body.md`.
+- Formula file for Homebrew is at `Formula/gwa.rb`.

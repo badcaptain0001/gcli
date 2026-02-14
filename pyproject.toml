@@ -7,9 +7,22 @@ name = "git-workflow-automator"
 version = "0.1.0"
 description = "Git Workflow Automator CLI"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.9"
 authors = [{name = "Rishabh"}]
-dependencies = []
+license = {text = "MIT"}
+dependencies = ["tomli>=2.0.1; python_version < '3.11'"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
 
 [project.scripts]
 gwa = "gwa:main"
+
+[project.urls]
+Homepage = "https://github.com/rishabh/gcli"
+Issues = "https://github.com/rishabh/gcli/issues"
+
+[tool.setuptools]
+py-modules = ["gwa"]

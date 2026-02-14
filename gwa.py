@@ -23,9 +23,12 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 try:
-    import tomllib  # Python 3.11+
+    import tomllib as toml_loader  # Python 3.11+
 except Exception:  # pragma: no cover
-    tomllib = None
+    try:
+        import tomli as toml_loader  # Python <3.11
+    except Exception:
+        toml_loader = None
 
 
 @dataclass
@@ -70,10 +73,10 @@ def repo_root() -> Path:
 
 def load_style(root: Path) -> TeamStyle:
     cfg = root / ".gwa.toml"
-    if not cfg.exists() or tomllib is None:
+    if not cfg.exists() or toml_loader is None:
         return TeamStyle()
     try:
-        data = tomllib.loads(cfg.read_text())
+        data = toml_loader.loads(cfg.read_text())
     except Exception:
         return TeamStyle()
 
