@@ -20,14 +20,14 @@ Teams lose time on repetitive git operations: naming branches, writing consisten
 ## Install
 ### Option 1: pipx (recommended)
 ```bash
-git clone https://github.com/rishabh/gcli.git
+git clone https://github.com/badcaptain0001/gcli.git
 cd gcli
 pipx install .
 ```
 
 ### Option 2: pip
 ```bash
-git clone https://github.com/rishabh/gcli.git
+git clone https://github.com/badcaptain0001/gcli.git
 cd gcli
 python3 -m pip install --user .
 ```
@@ -38,7 +38,7 @@ export PATH="$(python3 -m site --user-base)/bin:$PATH"
 
 ### Option 3: editable dev install
 ```bash
-git clone https://github.com/rishabh/gcli.git
+git clone https://github.com/badcaptain0001/gcli.git
 cd gcli
 python3 -m venv .venv
 source .venv/bin/activate
